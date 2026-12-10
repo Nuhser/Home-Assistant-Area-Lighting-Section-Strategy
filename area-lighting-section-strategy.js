@@ -83,7 +83,10 @@ const resolveConfig = (rawConfig) => {
 
 const isAvailable = (hass, entityId) => {
     const state = hass.states[entityId];
-    return state !== undefined && !UNAVAILABLE_STATES.includes(state.state);
+    if (state === undefined) return false;
+    // A scene that was never activated reports "unknown".
+    if (entityId.startsWith("scene.")) return state.state !== "unavailable";
+    return !UNAVAILABLE_STATES.includes(state.state);
 };
 
 // "Lower Bathroom" -> "lower_bathroom"
