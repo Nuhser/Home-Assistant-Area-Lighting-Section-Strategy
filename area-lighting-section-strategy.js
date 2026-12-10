@@ -128,16 +128,16 @@ const groupEntityIds = (config, hass, key, all = false) => {
 
     const found = area
         ? Object.values(hass.entities ?? {})
-              .filter(
-                  (entity) =>
-                      spec.domains.includes(domainOf(entity.entity_id)) &&
-                      !entity.hidden &&
-                      !entity.entity_category &&
-                      entityAreaId(hass, entity) === area.area_id &&
-                      (!spec.labeled ||
-                          (group.label && entity.labels?.includes(group.label)))
-              )
-              .map((entity) => entity.entity_id)
+            .filter(
+                (entity) =>
+                    spec.domains.includes(domainOf(entity.entity_id)) &&
+                    !entity.hidden &&
+                    !entity.entity_category &&
+                    entityAreaId(hass, entity) === area.area_id &&
+                    (!spec.labeled ||
+                        (group.label && entity.labels?.includes(group.label)))
+            )
+            .map((entity) => entity.entity_id)
         : [];
 
     const ids = [...new Set([...found, ...group.extra_entities])]
@@ -213,18 +213,19 @@ const buildEntityCard = (key, entityId, override, variant) => {
     if (key === "scenes") {
         return variant === "desktop"
             ? {
-                  type: "button",
-                  ...common,
-                  show_name: true,
-                  show_icon: true,
-                  show_state: false,
-                  tap_action: { action: "toggle" },
-              }
+                type: "button",
+                ...common,
+                show_name: true,
+                show_icon: true,
+                show_state: false,
+                tap_action: { action: "toggle" },
+            }
             : { type: "tile", ...common, hide_state: true, vertical: false };
     }
 
     const feature =
-        domainOf(entityId) === "light" ? { type: "light-brightness" } : { type: "toggle" };
+        domainOf(entityId) === "light" && key !== "decorations" ? { type: "light-brightness" } : { type: "toggle" };
+
     return {
         type: "tile",
         ...common,
