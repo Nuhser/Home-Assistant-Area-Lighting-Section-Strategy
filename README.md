@@ -1,4 +1,4 @@
-# Area Lighting Section Strategy (`custom:area-lighting`)
+# Area Lighting Section Strategy
 
 > [!WARNING]
 > This repository is built around my setup using dynamic light groups with template lights (see [my blueprints](https://github.com/Nuhser/Home-Assistant-Blueprints)) and Home Assistant labels.
