@@ -220,7 +220,14 @@ const buildEntityCard = (key, entityId, override, variant) => {
                 show_state: false,
                 tap_action: { action: "toggle" },
             }
-            : { type: "tile", ...common, hide_state: true, vertical: false };
+            : {
+                type: "tile",
+                ...common,
+                hide_state: true,
+                vertical: false,
+                tap_action: { action: "toggle" },
+                hold_action: { action: "more-info" }
+            };
     }
 
     const feature =
